@@ -1,0 +1,207 @@
+{
+  "https://www.anthropic.com/research/building-effective-agents": {
+    "verified": true,
+    "title": "Building effective AI agents \\ Anthropic",
+    "checked": "2026-12-13"
+  },
+  "https://arxiv.org/abs/2210.03629": {
+    "verified": true,
+    "title": "[2210.03629] ReAct: Synergizing Reasoning and Acting in Language Models",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=D7_ipDqhtwk": {
+    "verified": true,
+    "title": "How We Build Effective Agents: Barry Zhang, Anthropic",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=aHCDrAbH_go": {
+    "verified": true,
+    "title": "Building Effective Agents with LangGraph",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langgraph/quickstart": {
+    "verified": true,
+    "title": "Quickstart - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langchain/structured-output": {
+    "verified": true,
+    "title": "Structured output - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=uWLJAtMOVT0": {
+    "verified": true,
+    "title": "LangGraph Crash Course - Agent Workflows in Python",
+    "checked": "2026-12-13"
+  },
+  "https://academy.langchain.com/courses/intro-to-langgraph": {
+    "verified": true,
+    "title": "Introduction to LangGraph - Python",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langgraph/persistence": {
+    "verified": true,
+    "title": "Persistence - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langgraph/interrupts": {
+    "verified": true,
+    "title": "Interrupts - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langgraph/streaming": {
+    "verified": true,
+    "title": "Streaming - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=6t7YJcEFUIY": {
+    "verified": true,
+    "title": "LangGraph interrupt: Making it easier to build human-in-the-loop agents",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langgraph/add-memory": {
+    "verified": true,
+    "title": "Memory - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=jGg_1h0qzaM": {
+    "verified": true,
+    "title": "LangGraph Complete Course for Beginners – Complex AI Agents with Python",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langgraph/agentic-rag": {
+    "verified": true,
+    "title": "Build a custom RAG agent with LangGraph - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://arxiv.org/abs/2401.15884": {
+    "verified": true,
+    "title": "[2401.15884] Corrective Retrieval Augmented Generation",
+    "checked": "2026-12-13"
+  },
+  "https://arxiv.org/abs/2310.11511": {
+    "verified": true,
+    "title": "[2310.11511] Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=pbAd8O1Lvm4": {
+    "verified": true,
+    "title": "Self-reflective RAG with LangGraph: Self-RAG and CRAG",
+    "checked": "2026-12-13"
+  },
+  "https://modelcontextprotocol.io/docs/develop/build-server": {
+    "verified": true,
+    "title": "Build an MCP server - Model Context Protocol",
+    "checked": "2026-12-13"
+  },
+  "https://www.anthropic.com/research/writing-tools-for-agents": {
+    "verified": true,
+    "title": "Writing effective tools for AI agents \\ Anthropic",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langchain/mcp": {
+    "verified": true,
+    "title": "Model Context Protocol (MCP) - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=kQmXtrmQ5Zg": {
+    "verified": true,
+    "title": "Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langchain/multi-agent": {
+    "verified": true,
+    "title": "Multi-agent - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant": {
+    "verified": true,
+    "title": "Build a personal assistant with subagents - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langgraph/use-subgraphs": {
+    "verified": true,
+    "title": "Subgraphs - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=fqvbxkgU6vE": {
+    "verified": true,
+    "title": "Choosing the Right Multi-Agent Architecture",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langchain/mcp/connections": {
+    "verified": true,
+    "title": "Connections - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=OX89LkTvNKQ": {
+    "verified": true,
+    "title": "Using MCP with LangGraph agents",
+    "checked": "2026-12-13"
+  },
+  "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents": {
+    "verified": true,
+    "title": "Effective context engineering for AI agents \\ Anthropic",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langchain/short-term-memory": {
+    "verified": true,
+    "title": "Short-term memory - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=4GiqzUHD5AA": {
+    "verified": true,
+    "title": "Context Engineering for Agents",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/langsmith/evaluation-quickstart": {
+    "verified": true,
+    "title": "Evaluation quickstart - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/langsmith/trace-with-langgraph": {
+    "verified": true,
+    "title": "Trace LangGraph agents - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://www.anthropic.com/research/demystifying-evals-for-ai-agents": {
+    "verified": true,
+    "title": "Demystifying evals for AI agents \\ Anthropic",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=iEgjJyk3aTw": {
+    "verified": true,
+    "title": "Getting Started with LangSmith (5/8): Datasets & Evaluations",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langgraph/fault-tolerance": {
+    "verified": true,
+    "title": "Fault tolerance - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://docs.langchain.com/oss/python/langchain/guardrails": {
+    "verified": true,
+    "title": "Guardrails - Docs by LangChain",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=ruiLq0OzjkI": {
+    "verified": true,
+    "title": "Guardrails with LangChain: A Complete Crash Course for Building Safe AI Agents",
+    "checked": "2026-12-13"
+  },
+  "https://fastapi.tiangolo.com/tutorial/server-sent-events/": {
+    "verified": true,
+    "title": "Server-Sent Events (SSE) - FastAPI",
+    "checked": "2026-12-13"
+  },
+  "https://fastapi.tiangolo.com/deployment/docker/": {
+    "verified": true,
+    "title": "FastAPI in Containers - Docker - FastAPI",
+    "checked": "2026-12-13"
+  },
+  "https://www.youtube.com/watch?v=xRnDptSE6xE": {
+    "verified": true,
+    "title": "LangGraph HITL – Upgrading FastAPI Feedback Loops with Token Streaming and SSE",
+    "checked": "2026-12-13"
+  }
+}

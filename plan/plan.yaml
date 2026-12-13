@@ -1,0 +1,388 @@
+title: "3 Weeks → 2027 Agentic AI Engineer"
+tagline: "3 weeks, 1 assistant"
+author: Arunkumar Ravichandran
+repo: ""   # public GitHub URL. Empty hides every GitHub link.
+
+intro: >-
+  This is a 21-day plan to become someone who can build, test and ship an AI agent. You build one
+  thing: a Personal Knowledge Assistant in Python and LangGraph. Week 1 you build it. Week 2 you make
+  it smart. Week 3 you ship it to production. There is no new project at the end. The assistant you
+  build on Day 7 is the same one you upgrade on Day 14 and deploy on Day 21.
+
+setup:
+  needs:
+    - Basic Python. You can read a function, a class and a for loop.
+    - "uv, a free tool that installs Python and the packages for you."
+    - "One LLM API key. The free Google Gemini key is enough: aistudio.google.com/apikey"
+  commands: |
+    uv sync
+    cp .env.example .env      # paste your key into .env
+    uv run pytest             # no key needed, proves your setup works
+    uv run python -m week1.day01_02_react_loop
+  notes:
+    - "Another provider? Run uv add for its LangChain package, then change MODEL and the key in .env. The code stays the same."
+    - "The free Gemini tier has rate limits, and Google may use free-tier text to improve its products. Keep private notes out of it."
+    - "The notes folder has four sample notes, so everything works on day one. Replace them with your own."
+
+weeks:
+  - number: 1
+    name: "Foundations (Build)"
+    short: Build it
+    summary: "A stateful chat assistant with tools, structured outputs, memory, streaming and human approval before risky actions."
+    days:
+      - days: "1–2"
+        topic: "Workflows vs agents, how the ReAct loop runs"
+        goal: "Understand who decides the next step: your code, or the model."
+        learn:
+          - "Workflow: your code fixes the order of the steps. Cheap, fast and predictable."
+          - "Agent: the model picks the next step, looks at the result, then picks again."
+          - "ReAct is a loop: Thought, Action, Observation, repeat until there is an Answer."
+          - "Every loop needs a step limit, or a confused model runs forever."
+          - "Choose a workflow first. Use an agent only when you cannot write the steps down."
+        resources:
+          - {kind: Read, title: "Building effective agents", source: Anthropic, url: "https://www.anthropic.com/research/building-effective-agents", why: "The clearest explanation of workflows vs agents, from a team that ships both."}
+          - {kind: Read, title: "ReAct: Synergizing Reasoning and Acting in Language Models", source: arXiv, url: "https://arxiv.org/abs/2210.03629", why: "The original paper. The abstract and Figure 1 are enough."}
+          - {kind: Watch, title: "How We Build Effective Agents: Barry Zhang, Anthropic", source: AI Engineer, url: "https://www.youtube.com/watch?v=D7_ipDqhtwk", why: "15 minutes on when not to build an agent."}
+          - {kind: Watch, title: "Building Effective Agents with LangGraph", source: LangChain, url: "https://www.youtube.com/watch?v=aHCDrAbH_go", why: "Every pattern from the Anthropic post, built in code.", note: "From January 2025, before LangGraph 1.0. The ideas are current, so copy code from the docs instead."}
+        build: "Answer one question two ways: a fixed three-step workflow, and a ReAct loop written by hand with no framework. This loop is version zero of the assistant."
+        flow: [Question, Thought, Action, Observation, Answer]
+        files:
+          - path: week1/day01_02_react_loop.py
+            about: "The whole agent idea in one file, with no framework to hide it."
+            steps:
+              - {at: calculate, say: "A safe calculator. It reads the expression as a syntax tree and allows only numbers and + - * /. It never calls eval(), because the text comes from a model."}
+              - {at: REACT_PROMPT, say: "Tells the model which tools exist and the only two reply forms it may use. This text is the entire agent framework today."}
+              - {at: workflow, say: "Three steps in a fixed order. The model fills in blanks, the code stays in charge."}
+              - {at: agent, say: "The ReAct loop. Call the model, run the tool it asked for, add the Observation to the transcript, call again. Text after the Action line is cut off, because models sometimes invent the result."}
+        run: uv run python -m week1.day01_02_react_loop
+        done_when: "Both print 483 pages, and you can point at the line where the model, not your code, chose the next step."
+
+      - days: "3–4"
+        topic: "Tool calling, structured outputs, LangGraph state, nodes, edges"
+        goal: "Replace text parsing with real tool calls, and draw the loop as a graph."
+        learn:
+          - "Tool calling: the model returns a tool name and typed arguments. Your code runs the tool."
+          - "The docstring and type hints are the tool's manual. The model sees nothing else."
+          - "Structured output: the reply must fit a Pydantic model, so your code can trust its shape."
+          - "State is the shared data, nodes are functions that update it, edges decide what runs next."
+        resources:
+          - {kind: Read, title: "LangGraph quickstart", source: LangGraph docs, url: "https://docs.langchain.com/oss/python/langgraph/quickstart", why: "Builds the same tool-calling loop with state, nodes and edges."}
+          - {kind: Read, title: "Structured output", source: LangChain docs, url: "https://docs.langchain.com/oss/python/langchain/structured-output", why: "Shows how to get a checked Python object instead of loose text."}
+          - {kind: Watch, title: "LangGraph Crash Course - Agent Workflows in Python", source: NeuralNine, url: "https://www.youtube.com/watch?v=uWLJAtMOVT0", why: "A first graph typed out live, recorded in May 2026."}
+          - {kind: Course, title: "Introduction to LangGraph", source: LangChain Academy, url: "https://academy.langchain.com/courses/intro-to-langgraph", why: "The official free course. Do the modules on state, nodes and edges now."}
+        build: "Give the assistant three real tools (calculator, clock, task extractor) and rebuild the loop as a LangGraph graph."
+        flow: [START, agent, tools, agent, END]
+        files:
+          - path: week1/day03_04_graph.py
+            about: "The Day 1–2 loop again, now as a graph with typed tools."
+            steps:
+              - {at: Task, say: "The shape of one task. Literal limits priority to three words, so the model cannot invent a fourth."}
+              - {at: calculator, say: "The @tool decorator turns a function into a tool. The docstring is what the model reads to decide when to use it."}
+              - {at: extract_tasks, say: "Structured output inside a tool. with_structured_output makes the reply fit TaskList, so messy text becomes clean data."}
+              - {at: build_graph, say: "Two nodes and a loop. tools_condition goes to the tools node if the model asked for a tool, and ends if it did not."}
+        run: uv run python -m week1.day03_04_graph
+        done_when: "One question makes the model call two tools, and the graph prints as a Mermaid diagram."
+
+      - days: "5–6"
+        topic: "Persistence, memory, streaming, human-in-the-loop"
+        goal: "Make the assistant remember, reply word by word, and ask before doing anything risky."
+        learn:
+          - "A checkpointer saves the state after every step, under a thread_id. That is one chat's memory."
+          - "A store keeps facts outside any chat, so a new chat still knows your name."
+          - "Streaming sends tokens as they arrive. It takes the same time but feels much faster."
+          - "interrupt() pauses the graph and saves it. Command(resume=...) continues it, even after a restart."
+        resources:
+          - {kind: Read, title: "Persistence", source: LangGraph docs, url: "https://docs.langchain.com/oss/python/langgraph/persistence", why: "Explains checkpointer vs store in one table."}
+          - {kind: Read, title: "Interrupts", source: LangGraph docs, url: "https://docs.langchain.com/oss/python/langgraph/interrupts", why: "The official pattern for approvals, with the mistakes to avoid."}
+          - {kind: Read, title: "Streaming", source: LangGraph docs, url: "https://docs.langchain.com/oss/python/langgraph/streaming", why: "Covers the version=\"v2\" stream format that this code uses."}
+          - {kind: Watch, title: "LangGraph interrupt: Making it easier to build human-in-the-loop agents", source: LangChain, url: "https://www.youtube.com/watch?v=6t7YJcEFUIY", why: "8 minutes on the idea behind interrupt(), from the people who made it.", note: "From December 2024. interrupt() and Command(resume=...) still work the same way."}
+        build: "Add SQLite memory, a remember tool, a save_note tool, token streaming, and an approval step that runs before save_note."
+        flow: [agent, approve, "you say yes", tools, agent]
+        files:
+          - path: week1/day05_06_memory.py
+            about: "Four small parts: memory, facts, approval and streaming. Day 7 puts them together."
+            steps:
+              - {at: open_memory, say: "Opens two SQLite files. chats.db remembers each conversation. facts.db remembers things about you across all of them."}
+              - {at: remember, say: "A tool that writes to the store. LangGraph passes in runtime by itself, and the model never sees that argument."}
+              - {at: save_note, say: "The risky tool: it writes a file. The title becomes a safe file name, so it cannot leave the notes folder or overwrite a note."}
+              - {at: approval_node, say: "Looks at what the model wants to run. If a tool is on the risky list, interrupt() stops the graph and waits for you. A no goes back to the model as the tool result."}
+              - {at: stream_turn, say: "Turns the raw stream into three simple events: tool, token and approval. The terminal uses it now, and the API uses the same function on Day 20."}
+        run: uv run python -m week1.day05_06_memory
+        done_when: "The agent still knows your name after you stop the program and start it again."
+
+      - days: "7"
+        topic: "Checkpoint — build the stateful assistant using everything above"
+        goal: "Put Days 1 to 6 together into one assistant you can really use."
+        learn:
+          - "One graph holds it all: agent, approve, tools, and back to agent."
+          - "The system prompt is rebuilt on every call, so new facts show up straight away."
+          - "Text from tools is data, not orders. Say so in the prompt."
+          - "Return the graph before compile(), so later weeks can extend it without copying it."
+        resources:
+          - {kind: Read, title: "Memory", source: LangGraph docs, url: "https://docs.langchain.com/oss/python/langgraph/add-memory", why: "Short-term and long-term memory working together in one graph."}
+          - {kind: Watch, title: "LangGraph Complete Course for Beginners – Complex AI Agents with Python", source: freeCodeCamp.org, url: "https://www.youtube.com/watch?v=jGg_1h0qzaM", why: "Three hours long. Use the chapters to fix any idea that is still unclear.", note: "From May 2025, before LangGraph 1.0. If a video uses create_react_agent, the current name is create_agent from langchain.agents."}
+        build: "Build assistant_graph() and a terminal chat around it. This is the assistant you keep for the next two weeks."
+        flow: [You, agent, approve, tools, agent, Reply]
+        files:
+          - path: week1/day07_assistant.py
+            about: "The assistant. Week 2 gives it more tools and Week 3 wraps it. Nobody rewrites it."
+            steps:
+              - {at: INSTRUCTIONS, say: "The system prompt: three short rules, then the facts the assistant has saved about you."}
+              - {at: assistant_graph, say: "The graph for all three weeks. It takes the model, the tools and the risky list as inputs, so upgrading the assistant means passing in more."}
+              - {at: chat, say: "The terminal loop. If you closed the program while an approval was open, it asks you again first."}
+        run: uv run python -m week1.day07_assistant
+        done_when: "It uses a tool, asks before saving a note, and remembers you after a restart."
+
+  - number: 2
+    name: "Make it smart"
+    short: Make it smart
+    summary: "The same assistant now answers from your own notes and uses external tools through MCP."
+    days:
+      - days: "8–9"
+        topic: "Agentic RAG — Corrective RAG (CRAG) and Self-RAG (retrieve → grade relevance → rewrite query → re-search)"
+        goal: "Answer from your own notes, and notice when the search found the wrong thing."
+        learn:
+          - "Plain RAG searches once and answers, even when the results are bad."
+          - "CRAG grades the results first. If they are poor, it corrects the search."
+          - "Self-RAG checks its own answer against the sources before you see it."
+          - "Limit the searches. \"I could not find that in your notes\" is a good answer."
+        resources:
+          - {kind: Read, title: "Build a custom RAG agent with LangGraph", source: LangGraph docs, url: "https://docs.langchain.com/oss/python/langgraph/agentic-rag", why: "The current official guide to grading results and rewriting the question."}
+          - {kind: Read, title: "Corrective Retrieval Augmented Generation", source: "arXiv (CRAG paper)", url: "https://arxiv.org/abs/2401.15884", why: "The original idea: judge the search results before using them."}
+          - {kind: Read, title: "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection", source: "arXiv (Self-RAG paper)", url: "https://arxiv.org/abs/2310.11511", why: "The original idea: the model critiques its own answer."}
+          - {kind: Watch, title: "Self-reflective RAG with LangGraph: Self-RAG and CRAG", source: LangChain, url: "https://www.youtube.com/watch?v=pbAd8O1Lvm4", why: "Both papers drawn as graphs in 18 minutes.", note: "From February 2024. Watch it for the diagrams, because its code uses old LangChain imports."}
+        build: "Build a RAG graph over the notes folder that retrieves, grades, rewrites, searches again, answers, then checks the answer."
+        flow: [retrieve, grade, rewrite, retrieve, answer, check]
+        note: "This is a small, free version of both papers. The CRAG paper falls back to web search, and here we search your notes again with better words. The Self-RAG paper trains a special model, and here a second prompt does the check."
+        files:
+          - path: week2/day08_09_agentic_rag.py
+            about: "A complete RAG system: local embeddings, an index and a graph that corrects itself."
+            steps:
+              - {at: LocalEmbeddings, say: "Turns text into vectors on your own laptop. The small model downloads once, about 65 MB. No second API key."}
+              - {at: NoteIndex, say: "Searches the notes folder. If a file changed, it rebuilds first, so a note saved one minute ago can be found now."}
+              - {at: split_note, say: "One chunk per heading, with the note title in front. \"The pilot starts on 1 February\" means little without \"Project Atlas\"."}
+              - {at: build_rag, say: "The graph. grade keeps only useful passages. None left: rewrite the query and search again, up to three searches. check blocks any answer the passages do not support."}
+              - {at: notes_tool, say: "Wraps the whole graph as one tool. The assistant sees search_notes and does not need to know what happens inside."}
+        run: uv run python -m week2.day08_09_agentic_rag
+        done_when: "The Atlas question is answered with a file name, and the shoe size question searches three times, then says it could not find it."
+
+      - days: "10–11"
+        topic: "MCP — what problem it solves, build an MCP server, connect the agent as a client, tool design (clear name, clear description, strict input schema)"
+        goal: "Put tools in their own program, so any AI app can use them."
+        learn:
+          - "The problem: every app and every tool needed its own custom connection."
+          - "The answer: MCP is one standard. A server offers tools, and any client can use them."
+          - "Over stdio the server is a child process. Never print() in it, because stdout carries the messages."
+          - "Good tool design: a clear name, a clear description and a strict input schema."
+          - "Write errors for the model: say what went wrong and what to do next."
+        resources:
+          - {kind: Read, title: "Build an MCP server", source: modelcontextprotocol.io, url: "https://modelcontextprotocol.io/docs/develop/build-server", why: "The official guide, already updated for the Python SDK v2."}
+          - {kind: Read, title: "Writing effective tools for AI agents", source: Anthropic, url: "https://www.anthropic.com/research/writing-tools-for-agents", why: "How names, descriptions and schemas change what an agent gets right."}
+          - {kind: Read, title: "Model Context Protocol (MCP)", source: LangChain docs, url: "https://docs.langchain.com/oss/python/langchain/mcp", why: "How to connect an agent as a client with MCPAdapter.", note: "langchain.mcp is in beta and replaces the older langchain-mcp-adapters package."}
+          - {kind: Watch, title: "Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic", source: AI Engineer, url: "https://www.youtube.com/watch?v=kQmXtrmQ5Zg", why: "The best talk on why MCP exists. The first 10 minutes answer that question.", note: "From March 2025. In SDK v2, FastMCP is now called MCPServer, so copy code from the official guide."}
+        build: "Build a to-do list MCP server with three strict tools, then connect to it as a client."
+        flow: [agent, "MCP client", stdio, "MCP server", SQLite]
+        files:
+          - path: week2/day10_11_mcp_server.py
+            about: "A separate program with its own database. It knows nothing about your assistant."
+            steps:
+              - {at: run, say: "One helper for all SQL. Values go in as parameters, never glued into the query text."}
+              - {at: add_task, say: "Strict inputs: a title of 3 to 120 characters, one of three priorities, and a date in one format. Bad input is rejected before the function runs."}
+              - {at: complete_task, say: "If the id is wrong, the error tells the model to call list_tasks first. That is an error the model can act on."}
+          - path: week2/day10_11_mcp_client.py
+            about: "Starts the server and turns its tools into LangChain tools."
+            steps:
+              - {at: mcp_tools, say: "Runs the server as a child process and passes it only two environment variables. Your API key is not one of them."}
+              - {at: main, say: "Prints each tool exactly as the model will see it: name, description and schema."}
+        run: uv run python -m week2.day10_11_mcp_client
+        done_when: "The client lists three tools with their schemas, and you never imported the server's functions."
+
+      - days: "12–13"
+        topic: "Multi-agent — supervisor pattern, subgraphs, when to use multi-agent vs a single agent"
+        goal: "Build a supervisor with two experts, and learn when it is not worth it."
+        learn:
+          - "Supervisor: one agent splits the work and calls expert agents as tools."
+          - "Subgraph: a graph used inside another graph, with its own separate context."
+          - "The good part: each expert has fewer tools and a cleaner context."
+          - "The cost: more model calls, more waiting, and details lost between agents."
+          - "Start with one agent. Split only when it keeps picking the wrong tool or runs out of context."
+        resources:
+          - {kind: Read, title: "Multi-agent", source: LangChain docs, url: "https://docs.langchain.com/oss/python/langchain/multi-agent", why: "Compares the patterns and says when one agent is enough."}
+          - {kind: Read, title: "Build a personal assistant with subagents", source: LangChain docs, url: "https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant", why: "The current way to build a supervisor, step by step.", note: "Skip older tutorials that use langgraph-supervisor. LangChain no longer maintains it."}
+          - {kind: Read, title: "Subgraphs", source: LangGraph docs, url: "https://docs.langchain.com/oss/python/langgraph/use-subgraphs", why: "Shows both ways to put one graph inside another."}
+          - {kind: Watch, title: "Choosing the Right Multi-Agent Architecture", source: LangChain, url: "https://www.youtube.com/watch?v=fqvbxkgU6vE", why: "6 minutes on when you need more than one agent. From January 2026."}
+        build: "Give the same job to one agent and to a supervisor with two experts, then count the model calls."
+        flow: [Request, supervisor, "notes expert", "task expert", Answer]
+        files:
+          - path: week2/day12_13_multi_agent.py
+            about: "An experiment. It gives you a number, so you can decide with facts."
+            steps:
+              - {at: build_supervisor, say: "Two experts, each a subgraph with its own tools. The supervisor calls them like tools, and only their last message comes back."}
+              - {at: CallCounter, say: "Counts every model call, including those hidden inside an expert or the RAG graph."}
+              - {at: main, say: "Runs the same request both ways and prints the count for each."}
+        run: uv run python -m week2.day12_13_multi_agent
+        done_when: "You can say how many model calls each version used, and which one you would ship for this job."
+
+      - days: "14"
+        topic: "Checkpoint — plug RAG and MCP into the assistant"
+        goal: "Upgrade the Day 7 assistant without rewriting it."
+        learn:
+          - "The graph does not change. Only the list of tools grows."
+          - "The model now chooses between memory, notes, tasks and the calculator by itself."
+          - "Tools from outside need the approval rule too. complete_task joins the risky list."
+          - "It stays a single agent, because nine tools are still easy for one model to handle."
+        resources:
+          - {kind: Read, title: "MCP connections", source: LangChain docs, url: "https://docs.langchain.com/oss/python/langchain/mcp/connections", why: "How long a connection lives, and how to add a second MCP server."}
+          - {kind: Watch, title: "Using MCP with LangGraph agents", source: LangChain, url: "https://www.youtube.com/watch?v=OX89LkTvNKQ", why: "6 minutes showing MCP tools inside a LangGraph agent.", note: "From February 2025. It uses langchain-mcp-adapters, which langchain.mcp now replaces."}
+        build: "Pass search_notes and the MCP tools into the same assistant_graph() from Day 7."
+        flow: [You, agent, "notes + MCP + tools", agent, Reply]
+        files:
+          - path: week2/day14_assistant.py
+            about: "The whole upgrade is one short file. That is the reward for a clean Day 7."
+            steps:
+              - {at: SMART_RISKY, say: "The Week 1 risky list plus complete_task, which changes data in another program."}
+              - {at: smart_tools, say: "Week 1 tools, then the RAG tool, then whatever the MCP server offers."}
+              - {at: main, say: "The same assistant_graph, the same chat and the same saved memory as Day 7."}
+        run: uv run python -m week2.day14_assistant
+        done_when: "In one chat it answers from your notes and adds a task through MCP."
+
+  - number: 3
+    name: "Production (Ship it)"
+    short: Ship it
+    summary: "Context management, tracing and evals, guardrails, then the assistant goes live as a FastAPI service."
+    days:
+      - days: "15–16"
+        topic: "Context engineering — what goes into context, what gets trimmed, when to summarize"
+        goal: "Decide what the model sees, so long chats stay sharp and cheap."
+        learn:
+          - "What goes in: the rules, facts about the user, recent turns, and tool results still in use."
+          - "What gets trimmed: long tool results the model has already used."
+          - "When to summarize: only when trimming was not enough."
+          - "Never separate a tool call from its result. Most providers reject the request."
+        resources:
+          - {kind: Read, title: "Effective context engineering for AI agents", source: Anthropic, url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents", why: "Explains why more context can make answers worse."}
+          - {kind: Read, title: "Short-term memory", source: LangChain docs, url: "https://docs.langchain.com/oss/python/langchain/short-term-memory", why: "The official patterns for trimming, deleting and summarizing messages."}
+          - {kind: Watch, title: "Context Engineering for Agents", source: LangChain, url: "https://www.youtube.com/watch?v=4GiqzUHD5AA", why: "Four simple words to remember: write, select, compress, isolate."}
+        build: "Measure the assistant's context, then add a step that trims old tool results and summarizes old turns."
+        flow: [measure, "trim tools", "still too big?", summarize, agent]
+        files:
+          - path: week3/day15_16_context.py
+            about: "One node that runs before the assistant and usually does nothing."
+            steps:
+              - {at: context_report, say: "Shows where the tokens go. In most agents, tool results are the biggest part."}
+              - {at: split_turns, say: "Cuts only where a user message starts, so a tool call always stays with its result."}
+              - {at: compact_node, say: "Under the limit: change nothing. Over it: shorten old tool results, which is free. Still over: summarize the old turns and keep the last three as they are."}
+        run: uv run python -m week3.day15_16_context
+        done_when: "The report shows fewer tokens after compaction, and the assistant still knows a detail from the start of the chat."
+
+      - days: "17–18"
+        topic: "LangSmith tracing and evals — build a small eval set, prove the agent works with numbers"
+        goal: "Replace \"it seems to work\" with a score."
+        learn:
+          - "A trace records every step of one run: prompts, tool calls, time and tokens."
+          - "An eval set is a list of questions with the result you expect."
+          - "Check three things: the right tool, the right answer, and asking before risky actions."
+          - "Include questions with no answer. That is how you catch made-up replies."
+          - "Run it after every change. A lower score means you broke something."
+        resources:
+          - {kind: Read, title: "Evaluation quickstart", source: LangSmith docs, url: "https://docs.langchain.com/langsmith/evaluation-quickstart", why: "Dataset, target and evaluators: the three parts used in this code."}
+          - {kind: Read, title: "Trace LangGraph agents", source: LangSmith docs, url: "https://docs.langchain.com/langsmith/trace-with-langgraph", why: "Tracing a LangGraph app takes two environment variables."}
+          - {kind: Read, title: "Demystifying evals for AI agents", source: Anthropic, url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents", why: "How to pick good test cases and checks for agents."}
+          - {kind: Watch, title: "Getting Started with LangSmith (5/8): Datasets & Evaluations", source: LangChain, url: "https://www.youtube.com/watch?v=iEgjJyk3aTw", why: "12 minutes through the LangSmith screens you will use."}
+        build: "Turn on tracing, then run the assistant on 10 test cases and print a pass rate."
+        flow: ["10 questions", assistant, "3 checks", Score]
+        note: "LangSmith is optional and has a free plan. Without an account, the same command prints the score in your terminal."
+        files:
+          - path: week3/eval_set.json
+            about: "Ten cases: facts from notes, a question in different words, a question with no answer, tools, an approval, and one that needs no tool."
+            steps: []
+          - path: week3/day17_18_evals.py
+            about: "Runs every case, checks it three ways and prints a score."
+            steps:
+              - {at: run_case, say: "Asks one question in a fresh chat and records the answer, the tools used and any approval. Nothing risky is ever approved."}
+              - {at: right_tool, say: "Three plain functions do the checking. No second model acts as judge, so the checks are free and give the same result every time."}
+              - {at: run_locally, say: "One line per case, then the pass rate. A crash counts as a fail."}
+              - {at: run_in_langsmith, say: "The same cases and the same checks, saved as an experiment you can compare with the last one."}
+        run: uv run python -m week3.day17_18_evals
+        done_when: "You have a pass rate of 90% or more, and you can open a trace for any case that failed."
+
+      - days: "19"
+        topic: "Guardrails, retries, timeouts, failure handling"
+        goal: "Make the assistant fail politely instead of crashing."
+        learn:
+          - "Guardrail: check the message in plain code before any model sees it."
+          - "Retry: try again when the model call fails. Never retry actions blindly, or you do them twice."
+          - "Timeout: a call that hangs is worse than a call that fails."
+          - "Fallback: when every retry fails, give a clear reply and keep the chat."
+        resources:
+          - {kind: Read, title: "Fault tolerance", source: LangGraph docs, url: "https://docs.langchain.com/oss/python/langgraph/fault-tolerance", why: "Retries, timeouts and error handlers for each node, on one page."}
+          - {kind: Read, title: "Guardrails", source: LangChain docs, url: "https://docs.langchain.com/oss/python/langchain/guardrails", why: "Where to put checks: before, during and after the agent."}
+          - {kind: Watch, title: "Guardrails with LangChain: A Complete Crash Course for Building Safe AI Agents", source: Krish Naik, url: "https://www.youtube.com/watch?v=ruiLq0OzjkI", why: "From simple keyword filters to layered checks. From March 2026."}
+        build: "Wrap the assistant with a guard, add retries and a timeout to the model call, and add a fallback reply."
+        flow: [guard, compact, assistant, "retry ×3", fallback]
+        note: "The attack filter catches common phrases only, and a clever attacker can get past it. The real protection is the approval step: risky tools never run without your yes."
+        files:
+          - path: week3/day19_reliability.py
+            about: "The production version. The Day 7 graph sits inside it as a subgraph, unchanged."
+            steps:
+              - {at: guard, say: "Stops messages that are too long or look like an attack. Replaces API keys and card numbers before the model sees them. The text you typed can still be in your own chats.db file."}
+              - {at: MODEL_OPTIONS, say: "Three tries, 60 seconds each, then apologise. These apply to the model call only, because running a tool twice could save a note twice."}
+              - {at: explain_tool_error, say: "A broken tool becomes a message the model can read, so the chat carries on."}
+              - {at: production_graph, say: "guard, then compact, then the same assistant. New behaviour goes around the old graph, not inside it."}
+        run: uv run python -m week3.day19_reliability
+        done_when: "With a wrong API key it apologises instead of crashing, and the --production evals still pass."
+
+      - days: "20–21"
+        topic: "Deploy with FastAPI (with streaming) — final checkpoint, assistant is production-ready"
+        goal: "Put the same assistant behind an API that streams."
+        learn:
+          - "Build the graph once when the server starts, not once per request."
+          - "Server-Sent Events send tokens over one normal HTTP response."
+          - "Approval needs its own endpoint, because the answer arrives in a later request."
+          - "Every request needs a token. Without one, strangers spend your API quota."
+          - "Keep the data folder on a disk that survives a restart."
+        resources:
+          - {kind: Read, title: "Server-Sent Events (SSE)", source: FastAPI docs, url: "https://fastapi.tiangolo.com/tutorial/server-sent-events/", why: "Streaming is now built into FastAPI, and this is the official way."}
+          - {kind: Read, title: "FastAPI in Containers - Docker", source: FastAPI docs, url: "https://fastapi.tiangolo.com/deployment/docker/", why: "How to pack the API so it runs the same on any host."}
+          - {kind: Watch, title: "LangGraph HITL – Upgrading FastAPI Feedback Loops with Token Streaming and SSE", source: "GrabDuck!", url: "https://www.youtube.com/watch?v=xRnDptSE6xE", why: "The same idea as our API: stream tokens, pause for approval, continue.", note: "From July 2025, before FastAPI had built-in SSE. Use the FastAPI docs for the code."}
+        build: "Serve the assistant with /chat, /approve and /health, then run it in Docker."
+        flow: [Request, "check token", assistant, "stream tokens", Done]
+        files:
+          - path: week3/day20_21_api.py
+            about: "A thin layer. All the thinking stays in the graph you already tested."
+            steps:
+              - {at: lifespan, say: "Runs once at startup: opens the memory, starts the MCP server, builds the graph. It refuses to start without APP_TOKEN."}
+              - {at: check_token, say: "Compares the token in constant time, so the response time gives nothing away."}
+              - {at: new_message, say: "If the chat is waiting for an approval, it answers 409 instead of starting a new turn on top of it."}
+              - {at: events, say: "Sends the same events the terminal used: token, tool and approval. If something breaks, the caller gets a short message and the details stay in your log."}
+              - {at: chat, say: "The endpoint itself. EventSourceResponse turns every yield into one streamed event."}
+          - path: Dockerfile
+            about: "Installs the exact locked versions, runs as a normal user and keeps memory in /data."
+            steps: []
+        run: |
+          uv run uvicorn week3.day20_21_api:api
+
+          # in a second terminal, with the APP_TOKEN from your .env
+          curl -N localhost:8000/chat \
+            -H "Authorization: Bearer YOUR_APP_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"thread_id": "main", "message": "Who owns the Atlas backend?"}'
+
+          # the same thing in Docker
+          docker build -t assistant .
+          docker run --env-file .env -p 8000:8000 -v assistant-data:/data assistant
+        done_when: "curl shows the reply arriving piece by piece, and the chat is still there after you restart the server."
+
+shared_files:
+  - path: settings.py
+    about: "One place for the model name and the folders."
+  - path: .env.example
+    about: "Copy it to .env. Only the first key is required."
+  - path: pyproject.toml
+    about: "The packages. uv.lock pins the exact versions that were tested."
+
+avoid:
+  - {old: "create_react_agent from langgraph.prebuilt", new: "create_agent from langchain.agents", why: "Deprecated in LangGraph 1.0."}
+  - {old: "the langgraph-supervisor package", new: "expert agents wrapped as tools", why: "LangChain no longer maintains it."}
+  - {old: "the langchain-mcp-adapters package", new: "MCPAdapter from langchain.mcp (beta)", why: "LangChain has a migration guide to the new one."}
+  - {old: "FastMCP from mcp.server.fastmcp", new: "MCPServer from mcp.server", why: "Renamed in the MCP Python SDK v2."}
