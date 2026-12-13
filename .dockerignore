@@ -1,9 +1,8 @@
 .venv
 .env
 .git
+.github
 data
 docs
-site
 tests
-plan
 **/__pycache__

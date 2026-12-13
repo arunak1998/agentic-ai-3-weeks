@@ -2,7 +2,7 @@
 
 3 weeks, 1 assistant. Build a Personal Knowledge Assistant in Python and LangGraph, make it smart, then ship it. The assistant from Day 7 is the same one you upgrade on Day 14 and deploy on Day 21.
 
-Read the full plan with resources in [docs/PLAN.md](docs/PLAN.md), or open `site/index.html` for the website with every file explained.
+**[Open the website](https://arunak1998.github.io/agentic-ai-3-weeks-website/)** to see every file explained step by step, or read the plan with all resources in [docs/PLAN.md](docs/PLAN.md).
 
 ## Start
 
@@ -41,20 +41,6 @@ week1/      build it
 week2/      make it smart
 week3/      ship it
 notes/      sample notes, replace them with your own
-plan/       plan.yaml, the one source for the doc and the website
-docs/       the doc, generated
-site/       the website. index.html and plan.pdf are generated
-scripts/    the generator and the link checker
+docs/       the full plan with resources
 tests/      run without an API key
 ```
-
-## Change the plan
-
-Edit `plan/plan.yaml` or any lesson file, then:
-
-```bash
-uv run python scripts/check_links.py   # opens every link
-uv run python scripts/build.py         # rebuilds the doc, the website and the PDF
-```
-
-Never edit `docs/PLAN.md` or `site/index.html` by hand. A test fails if they do not match the plan.
