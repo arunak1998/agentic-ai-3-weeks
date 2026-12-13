@@ -1,0 +1,42 @@
+[project]
+name = "agentic-ai-3-weeks"
+version = "1.0.0"
+description = "3 weeks, 1 assistant: build it, make it smart, ship it."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1.3",
+    "langchain[mcp]>=1.6",
+    "langchain-google-genai>=4.6",
+    "langgraph-checkpoint-sqlite>=3.2",
+    "mcp>=2.3",
+    "fastembed>=0.7",
+    "langsmith>=0.16",
+    "fastapi>=0.168",
+    "uvicorn>=0.56",
+    "python-dotenv>=1.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "markdown>=3.11.4",
+    "pytest>=9",
+    "pytest-asyncio>=1.3",
+    "pyyaml>=6",
+    "ruff>=0.14",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 96
+
+[tool.ruff.lint]
+ignore = ["BLE001"]  # an eval case or a stream must report any failure, not crash
