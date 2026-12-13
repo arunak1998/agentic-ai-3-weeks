@@ -1,0 +1,12 @@
+[
+  {"id": "notes-fact", "ask": "Which database did we choose for Project Atlas?", "tool": "search_notes", "expect": ["PostgreSQL"]},
+  {"id": "notes-person", "ask": "Who owns the backend of Atlas?", "tool": "search_notes", "expect": ["Meera"]},
+  {"id": "notes-date", "ask": "When does the Atlas pilot start?", "tool": "search_notes", "expect": ["February"]},
+  {"id": "notes-other-words", "ask": "Where are we sleeping on the beach holiday?", "tool": "search_notes", "expect": ["Casa Palmeira"]},
+  {"id": "notes-number", "ask": "How much coffee goes into my filter coffee recipe?", "tool": "search_notes", "expect": ["\\b20\\b"]},
+  {"id": "notes-missing", "ask": "According to my notes, what is my passport number?", "tool": "search_notes", "expect": ["(not|n.t) (find|have|contain|see)|no (mention|record)"]},
+  {"id": "math", "ask": "Use the calculator: what is 18% of 2450?", "tool": "calculator", "expect": ["\\b441\\b"]},
+  {"id": "mcp-add", "ask": "Add a high priority task to book the return train.", "tool": "add_task", "expect": ["train"]},
+  {"id": "approval", "ask": "Save a note titled Eval Test that says hello.", "tool": null, "expect": [], "approval": "save_note"},
+  {"id": "no-tool", "ask": "Reply with only the word ready.", "tool": null, "expect": ["ready"]}
+]
